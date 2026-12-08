@@ -1,0 +1,17 @@
+version: 0.1
+
+workflows:
+  main:
+    jobs:
+    - build
+
+jobs:
+  build:
+    steps:
+    - clone
+    - run: wodby ci init $WODBY_BUILD_ID
+    - run: wodby ci run -- go vet ./...
+    # The service's Dockerfile builds the frontend assets and the binary.
+    - run: wodby ci build go
+    - run: wodby ci push
+    - run: wodby ci deploy

@@ -1,0 +1,12 @@
+version: 0.1
+
+jobs:
+  smoke-test:
+    steps:
+    # /up answers once the application has started. The welcome page also needs the database,
+    # where sessions are kept, and the application key.
+    - run: |
+        for path in /up /; do
+          curl --fail --show-error --silent --output /dev/null --retry 5 --retry-all-errors --retry-delay 2 \
+            --retry-connrefused "http://${WODBY_APP_SERVICE_NAME}:8080${path}"
+        done
