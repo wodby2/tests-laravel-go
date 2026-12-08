@@ -45,3 +45,17 @@ func wodbyHosts(cfg *config.Config) []string {
 
 	return hosts
 }
+
+// wodbyDatabase drops a DB_CONNECTION that names no database connection when Wodby runs the
+// application. Wodby's database link sets DB_CONNECTION to the database driver, such as pgsql or
+// mysql, the way PHP Laravel names its connections; Laravel Go reads it as the name of a connection
+// in cfg.Database.Connections and refuses to start when there is none. Without it, the application
+// connects with DATABASE_URL, which the link sets too.
+func wodbyDatabase(cfg *config.Config) {
+	if os.Getenv("WODBY_APP_SERVICE_NAME") == "" || cfg.Database.Default == "" {
+		return
+	}
+	if _, ok := cfg.Database.Connections[cfg.Database.Default]; !ok {
+		cfg.Database.Default = ""
+	}
+}
