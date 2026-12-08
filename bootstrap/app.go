@@ -30,6 +30,10 @@ func Options() laravel.Options {
 			Channels: routes.Channels,
 			Health:   "/up",
 		},
+		// On Wodby, ignore the database link's DB_CONNECTION (bootstrap/wodby.go).
+		Configure: func(cfg *config.Config, _ *config.Env) {
+			wodbyDatabase(cfg)
+		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			// On Wodby, trust its ingress and the environment's hosts (bootstrap/wodby.go).
 			if proxies := wodbyProxies(); proxies != nil {
